@@ -1,27 +1,31 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, CreateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, CreateDateColumn, JoinColumn } from 'typeorm';
 import { User } from '../users/user.entity';
 import { Rating } from '../ratings/rating.entity';
 
 @Entity('stores')
 export class Store {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({ length: 60 })
-  name: string;
+  name!: string;
 
-  @Column()
-  email: string;
+  @Column({ nullable: true })
+  email!: string;
 
   @Column({ length: 400 })
-  address: string;
+  address!: string;
+
+  @Column({ nullable: true })
+  ownerId!: number;
 
   @ManyToOne(() => User, (user) => user.stores, { nullable: true })
-  owner: User;
+  @JoinColumn({ name: 'ownerId' })
+  owner!: User;
 
   @OneToMany(() => Rating, (rating) => rating.store)
-  ratings: Rating[];
+  ratings!: Rating[];
 
   @CreateDateColumn()
-  createdAt: Date;
-}    
+  createdAt!: Date;
+}

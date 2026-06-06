@@ -11,29 +11,29 @@ export enum UserRole {
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!:number;
 
   @Column({ length: 60 })
-  name: string;
+  name!: string;
 
   @Column({ unique: true })
-  email: string;
+  email!: string;
 
   @Column()
-  password: string;
+  password!: string;
 
   @Column({ length: 400 })
-  address: string;
+  address!: string;
 
   @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
-  role: UserRole;
+  role!: UserRole;
 
   @OneToMany(() => Rating, (rating) => rating.user)
-  ratings: Rating[];
+  ratings!: Rating[];
 
   @OneToMany(() => Store, (store) => store.owner)
-  stores: Store[];
+  stores!: Store[];
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 }

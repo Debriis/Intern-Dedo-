@@ -18,12 +18,12 @@ export class UsersService {
   }
 
   async findOne(id: number) {
-    const user = await this.userRepo.findOne({ where: { id }, relations: ['stores', 'stores.ratings'] });
+    const user = await this.userRepo.findOne({ where: { id }, relations: { stores: { ratings: true } } });
     if (!user) throw new NotFoundException('User not found');
     return user;
   }
 
-  async createUser(dto: any) {
+  async createUser(dto: any) { 
     const hashed = await bcrypt.hash(dto.password, 10);
     const user = this.userRepo.create({ ...dto, password: hashed });
     return this.userRepo.save(user);

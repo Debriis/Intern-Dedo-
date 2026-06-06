@@ -1,21 +1,19 @@
-import { IsEmail, IsString, Length, Matches } from 'class-validator';
+import { IsEmail, IsString, Length, Matches, MaxLength } from 'class-validator';
 
 export class RegisterDto {
   @IsString()
-  @Length(20, 60)
-  name: string;
+  @Length(3, 60, { message: 'Name must be between 20 and 60 characters' })
+  name!: string;
 
-  @IsEmail()
-  email: string;
+  @IsEmail({}, { message: 'Invalid email' })
+  email!: string;
 
+  @MaxLength(400, { message: 'Address must be at most 400 characters' })
   @IsString()
-  @Length(400, 400) // max 400
-  address: string;
+  address!: string;
 
-  @IsString()
-  @Length(8, 16)
-  @Matches(/^(?=.*[A-Z])(?=.*[!@#$%^&*])/, {
-    message: 'Password must have at least one uppercase letter and one special character',
+  @Matches(/^(?=.*[A-Z])(?=.*[!@#$%^&*()\-={}|,.<>?]).{8,16}$/, {
+    message: 'Password must be 8-16 chars, include one uppercase and one special character',
   })
-  password: string;
+  password!: string;
 }

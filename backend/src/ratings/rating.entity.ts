@@ -5,20 +5,20 @@ import { Store } from '../stores/store.entity';
 @Entity('ratings')
 export class Rating {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({ type: 'int' })
-  value: number; // 1-5
+  value!: number; // 1-5
 
   @ManyToOne(() => User, (user) => user.ratings)
-  user: User;
+  user!: User;
 
   @ManyToOne(() => Store, (store) => store.ratings)
-  store: Store;
+  store!: Store;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt!: Date;
 }
